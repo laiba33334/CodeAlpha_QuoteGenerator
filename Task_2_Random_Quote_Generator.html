@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-gray-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2: Random Quote Generator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using Inter font as a default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+</head>
+<body class="h-full flex items-center justify-center p-4 bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100">
+    
+    <!-- Main Quote Card -->
+    <div id="quote-container" class="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-8 md:p-12 transition-all duration-300">
+        
+        <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-8">
+            Random Quote Generator
+        </h1>
+
+        <!-- Quote Display Area -->
+        <div class="mb-8 min-h-[150px] flex flex-col justify-center">
+            <!-- FIX: Changed "blockquotD" to "id" -->
+            <blockquote id="quote-text" class="text-xl md:text-2xl font-medium text-gray-700 italic text-center transition-opacity duration-300">
+                <!-- Quote will be loaded here -->
+                Loading quote...
+            </blockquote>
+            <cite id="quote-author" class="block text-right text-lg font-medium text-indigo-600 mt-4 transition-opacity duration-300">
+                <!-- Author will be loaded here -->
+            </cite>
+        </div>
+
+        <!-- Button -->
+        <button id="new-quote-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-all duration-200 transform hover:scale-105">
+            New Quote
+        </button>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quoteTextElem = document.getElementById('quote-text');
+            const quoteAuthorElem = document.getElementById('quote-author');
+            const newQuoteBtn = document.getElementById('new-quote-btn');
+            const quoteContainer = document.getElementById('quote-container');
+
+            let quotes = [];
+            let currentQuote = null;
+
+            // List of quotes
+            const localQuotes = [
+                { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+                { text: "Life is what happens when you're busy making other plans.", author: "John Lennon" },
+                { text: "Get busy living or get busy dying.", author: "Stephen King" },
+                { text: "You only live once, but if you do it right, once is enough.", author: "Mae West" },
+                { text: "Many of life's failures are people who did not realize how close they were to success when they gave up.", author: "Thomas A. Edison" },
+                { text: "If you want to live a happy life, tie it to a goal, not to people or things.", author: "Albert Einstein" },
+                { text: "Never let the fear of striking out keep you from playing the game.", author: "Babe Ruth" },
+                { text: "Your time is limited, so don't waste it living someone else's life.", author: "Steve Jobs" },
+                { text: "In the end, it's not the years in your life that count. It's the life in your years.", author: "Abraham Lincoln" },
+                { text: "The purpose of our lives is to be happy.", author: "Dalai Lama" },
+                { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+                { text: "The way to get started is to quit talking and begin doing.", author: "Walt Disney" }
+            ];
+
+            // Function to get a new random quote
+            function getNewQuote() {
+                let newQuote;
+                // Ensure the new quote is different from the current one
+                do {
+                    newQuote = quotes[Math.floor(Math.random() * quotes.length)];
+                } while (newQuote === currentQuote);
+                
+                currentQuote = newQuote;
+                return currentQuote;
+            }
+
+            // Function to display the quote with a fade effect
+            function displayQuote() {
+                const quote = getNewQuote();
+
+                // Add fade-out effect
+                // This check prevents the error if the element is not found
+                if (quoteTextElem) {
+                    quoteTextElem.style.opacity = 0;
+                }
+                if (quoteAuthorElem) {
+                    quoteAuthorElem.style.opacity = 0;
+                }
+
+                setTimeout(() => {
+                    // Update content
+                    if (quoteTextElem) {
+                        quoteTextElem.textContent = `"${quote.text}"`;
+                    }
+                    if (quoteAuthorElem) {
+                        quoteAuthorElem.textContent = `— ${quote.author}`;
+                    }
+                    
+                    // Add fade-in effect
+                    if (quoteTextElem) {
+                        quoteTextElem.style.opacity = 1;
+                    }
+                    if (quoteAuthorElem) {
+                        quoteAuthorElem.style.opacity = 1;
+                    }
+                }, 300); // Match timeout to transition duration
+            }
+
+            // Function to initialize the app
+            function init() {
+                // In a real app, you might fetch from an API. For this task, we'll use the local list.
+                quotes = localQuotes;
+
+                // Check if elements exist before proceeding
+                if (!quoteTextElem || !quoteAuthorElem) {
+                    console.error("Error: Could not find quote display elements. Check your HTML IDs.");
+                    return; // Stop initialization if essential elements are missing
+                }
+                
+                // Display the first quote
+                displayQuote();
+
+                // Add event listener to the button
+                if (newQuoteBtn) {
+                    newQuoteBtn.addEventListener('click', displayQuote);
+                } else {
+                    console.error("Error: Could not find 'new quote' button.");
+                }
+            }
+
+            // Run the app
+            init();
+        });
+    </script>
+</body>
+</html>
